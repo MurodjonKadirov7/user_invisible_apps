@@ -1,4 +1,4 @@
-from odoo.exceptions import AccessError
+from odoo.exceptions import AccessError, ValidationError
 from odoo.tests import TransactionCase, tagged
 
 
@@ -159,13 +159,12 @@ class TestUserInvisibleApps(TransactionCase):
         self.assertEqual(menus['root']['children'], [])
         self.assertFalse(Menu.get_user_roots())
 
-    def test_a_sub_menu_id_is_ignored(self):
-        # Not offered by the form, reachable through RPC. Many2many.read applies
-        # the field domain, so once read back from the database the id is dropped.
-        self.user.invisible_app_menu_ids = self.child_menu
-        self.env.invalidate_all()
-        self.assertFalse(self.user.invisible_app_menu_ids)
-        self.assertIn(self.child_menu.id, self.Menu.with_user(self.user).load_menus(False))
+    def test_a_sub_menu_id_is_refused(self):
+        # Not offered by the form, reachable through RPC. It would be stored
+        # and do nothing, Many2many.read drops it through the field domain.
+        for fname in ('invisible_app_menu_ids', 'visible_app_menu_ids'):
+            with self.assertRaises(ValidationError):
+                self.user.write({fname: [(6, 0, self.child_menu.ids)]})
 
     def test_a_chosen_app_turned_into_a_sub_menu_does_not_empty_the_home_screen(self):
         moved = self._other_app()
@@ -344,3 +343,57 @@ class TestUserInvisibleApps(TransactionCase):
             with self.assertRaises(AccessError):
                 Menu.get_user_roots()
 
+    def _virtual_user(self, menus, mode='show'):
+        # the assertions read the English wording, whatever languages are loaded
+        return self.env['res.users'].with_context(lang='en_US').new(
+            {'app_visibility_mode': mode, 'visible_app_menu_ids': [(6, 0, menus.ids)]},
+            origin=self.user)
+
+    def _warning_on_list(self, menus, mode='show'):
+        return (self._virtual_user(menus, mode)._onchange_visible_app_menu_ids() or {}).get('warning')
+
+    def _warning_on_mode(self, menus, mode='show'):
+        return (self._virtual_user(menus, mode)._onchange_app_visibility_mode() or {}).get('warning')
+
+    def _locked_app(self):
+        group = self.env['res.groups'].create({'name': 'Invisible Apps Locked Group'})
+        return self.env['ir.ui.menu'].create({
+            'name': 'Invisible Apps Locked App', 'action': self.action_ref,
+            'group_ids': [(6, 0, group.ids)],
+        })
+
+    def test_entering_show_mode_reminds_that_access_stays(self):
+        for menus in (self.Menu, self.app_menu):
+            self.assertIn('keeps their access', self._warning_on_mode(menus)['message'])
+
+    def test_show_mode_reminder_comes_once(self):
+        # adding apps one at a time does not repeat it
+        self.assertFalse(self._warning_on_list(self.app_menu))
+        self.assertFalse(self._warning_on_list(self.app_menu + self._other_app()))
+        # nor reopening a user already in this mode
+        self.user.app_visibility_mode = 'show'
+        self.assertFalse(self._warning_on_mode(self.app_menu))
+
+    def test_show_mode_warns_about_an_empty_home_screen(self):
+        locked = self._locked_app()
+        for warning in (self._warning_on_list(locked), self._warning_on_mode(locked)):
+            self.assertEqual(warning['title'], 'Empty home screen')
+            self.assertIn(locked.name, warning['message'])
+
+    def test_show_mode_names_a_chosen_app_out_of_reach(self):
+        locked = self._locked_app()
+        message = self._warning_on_list(self.app_menu + locked)['message']
+        self.assertIn(locked.name, message)
+        self.assertNotIn(self.app_menu.name, message)
+        self.assertNotIn('keeps their access', message)
+
+    def test_no_show_mode_warning_in_hide_mode(self):
+        self.assertFalse(self._warning_on_list(self.app_menu, mode='hide'))
+        self.assertFalse(self._warning_on_mode(self.app_menu, mode='hide'))
+
+    def test_show_mode_warning_on_a_new_user(self):
+        virtual = self.env['res.users'].with_context(lang='en_US').new({
+            'app_visibility_mode': 'show',
+            'visible_app_menu_ids': [(6, 0, self.app_menu.ids)],
+        })
+        self.assertIn('warning', virtual._onchange_app_visibility_mode())

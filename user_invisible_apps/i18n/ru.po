@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e-20260815\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-04 04:24+0000\n"
-"PO-Revision-Date: 2026-11-04 04:24+0000\n"
+"POT-Creation-Date: 2026-11-04 04:39+0000\n"
+"PO-Revision-Date: 2026-11-04 04:39+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ru\n"
@@ -71,10 +71,22 @@ msgid "Apps to Show"
 msgstr "Показывать приложения"
 
 #. module: user_invisible_apps
+#. odoo-python
+#: code:addons/user_invisible_apps/models/res_users.py:0
+msgid "Check the chosen apps"
+msgstr "Проверьте выбранные приложения"
+
+#. module: user_invisible_apps
 #: model:ir.model.fields,field_description:user_invisible_apps.field_ir_ui_menu__display_name
 #: model:ir.model.fields,field_description:user_invisible_apps.field_res_users__display_name
 msgid "Display Name"
 msgstr "Отображаемое имя"
+
+#. module: user_invisible_apps
+#. odoo-python
+#: code:addons/user_invisible_apps/models/res_users.py:0
+msgid "Empty home screen"
+msgstr "Пустой главный экран"
 
 #. module: user_invisible_apps
 #: model:ir.model.fields.selection,name:user_invisible_apps.selection__res_users__app_visibility_mode__hide
@@ -89,6 +101,16 @@ msgid ""
 msgstr ""
 "Скрыть выбранные приложения: выбранные приложения исчезают с главного экрана.\n"
 "Показывать только выбранные приложения: исчезают все остальные; если ничего не выбрано, ничего не скрывается."
+
+#. module: user_invisible_apps
+#. odoo-python
+#: code:addons/user_invisible_apps/models/res_users.py:0
+msgid ""
+"Hiding only removes the icons of the other apps: this user keeps their "
+"access."
+msgstr ""
+"Скрытие лишь убирает значки остальных приложений: доступ пользователя "
+"сохраняется."
 
 #. module: user_invisible_apps
 #: model:ir.model.fields,field_description:user_invisible_apps.field_ir_ui_menu__id
@@ -126,17 +148,35 @@ msgstr "Список приложений недействителен."
 #. module: user_invisible_apps
 #: model:ir.model.fields,help:user_invisible_apps.field_res_users__visible_app_menu_ids
 msgid ""
-"The only apps shown on this user's home screen. Purely visual: access rights"
-" are untouched."
+"The only apps shown on this user's home screen. With nothing chosen, or once"
+" all of them are archived or uninstalled, nothing is hidden. Purely visual: "
+"access rights are untouched."
 msgstr ""
-"Единственные приложения на главном экране этого пользователя. Чисто "
-"визуально: права доступа не затрагиваются."
+"Единственные приложения на главном экране этого пользователя. Если ничего не"
+" выбрано или все они архивированы либо удалены, ничего не скрывается. Только"
+" визуально: права доступа не меняются."
 
 #. module: user_invisible_apps
 #. odoo-python
 #: code:addons/user_invisible_apps/models/res_users.py:0
 msgid "These apps do not exist or are archived: %(ids)s"
 msgstr "Эти приложения не существуют или находятся в архиве: %(ids)s"
+
+#. module: user_invisible_apps
+#. odoo-python
+#: code:addons/user_invisible_apps/models/res_users.py:0
+msgid ""
+"This user cannot open any of the chosen apps (%(apps)s), so their home "
+"screen will be empty."
+msgstr ""
+"Этот пользователь не может открыть ни одно из выбранных приложений "
+"(%(apps)s), поэтому его главный экран будет пустым."
+
+#. module: user_invisible_apps
+#. odoo-python
+#: code:addons/user_invisible_apps/models/res_users.py:0
+msgid "This user cannot open these chosen apps: %(apps)s."
+msgstr "Этот пользователь не может открыть выбранные приложения: %(apps)s."
 
 #. module: user_invisible_apps
 #: model:ir.model,name:user_invisible_apps.model_res_users

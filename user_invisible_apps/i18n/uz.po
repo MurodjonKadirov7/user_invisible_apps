@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e-20260815\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-04 04:24+0000\n"
-"PO-Revision-Date: 2026-11-04 04:24+0000\n"
+"POT-Creation-Date: 2026-11-04 04:39+0000\n"
+"PO-Revision-Date: 2026-11-04 04:39+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: uz\n"
@@ -72,10 +72,22 @@ msgid "Apps to Show"
 msgstr "Ko‘rinadigan ilovalar"
 
 #. module: user_invisible_apps
+#. odoo-python
+#: code:addons/user_invisible_apps/models/res_users.py:0
+msgid "Check the chosen apps"
+msgstr "Tanlangan ilovalarni tekshiring"
+
+#. module: user_invisible_apps
 #: model:ir.model.fields,field_description:user_invisible_apps.field_ir_ui_menu__display_name
 #: model:ir.model.fields,field_description:user_invisible_apps.field_res_users__display_name
 msgid "Display Name"
 msgstr "Ko‘rsatiladigan nom"
+
+#. module: user_invisible_apps
+#. odoo-python
+#: code:addons/user_invisible_apps/models/res_users.py:0
+msgid "Empty home screen"
+msgstr "Bosh ekran bo‘sh"
 
 #. module: user_invisible_apps
 #: model:ir.model.fields.selection,name:user_invisible_apps.selection__res_users__app_visibility_mode__hide
@@ -90,6 +102,16 @@ msgid ""
 msgstr ""
 "Tanlanganlarni yashirish: tanlangan ilovalar bosh ekrandan yo‘qoladi.\n"
 "Faqat tanlanganlarni ko‘rsatish: qolgan barcha ilovalar yo‘qoladi; hech narsa tanlanmasa, hech narsa yashirilmaydi."
+
+#. module: user_invisible_apps
+#. odoo-python
+#: code:addons/user_invisible_apps/models/res_users.py:0
+msgid ""
+"Hiding only removes the icons of the other apps: this user keeps their "
+"access."
+msgstr ""
+"Yashirish faqat boshqa ilovalar ikonkalarini olib tashlaydi: "
+"foydalanuvchining kirish huquqlari saqlanadi."
 
 #. module: user_invisible_apps
 #: model:ir.model.fields,field_description:user_invisible_apps.field_ir_ui_menu__id
@@ -128,17 +150,37 @@ msgstr "Ilovalar ro‘yxati noto‘g‘ri."
 #. module: user_invisible_apps
 #: model:ir.model.fields,help:user_invisible_apps.field_res_users__visible_app_menu_ids
 msgid ""
-"The only apps shown on this user's home screen. Purely visual: access rights"
-" are untouched."
+"The only apps shown on this user's home screen. With nothing chosen, or once"
+" all of them are archived or uninstalled, nothing is hidden. Purely visual: "
+"access rights are untouched."
 msgstr ""
-"Shu foydalanuvchining bosh ekranida ko‘rinadigan yagona ilovalar. Bu faqat "
-"vizual: kirish huquqlari o‘zgarmaydi."
+"Bu foydalanuvchining bosh ekranida ko‘rinadigan yagona ilovalar. Hech narsa "
+"tanlanmagan bo‘lsa yoki ularning hammasi arxivlangan yoxud o‘chirilgan "
+"bo‘lsa, hech narsa yashirilmaydi. Bu faqat vizual: kirish huquqlari "
+"o‘zgarmaydi."
 
 #. module: user_invisible_apps
 #. odoo-python
 #: code:addons/user_invisible_apps/models/res_users.py:0
 msgid "These apps do not exist or are archived: %(ids)s"
 msgstr "Bu ilovalar mavjud emas yoki arxivlangan: %(ids)s"
+
+#. module: user_invisible_apps
+#. odoo-python
+#: code:addons/user_invisible_apps/models/res_users.py:0
+msgid ""
+"This user cannot open any of the chosen apps (%(apps)s), so their home "
+"screen will be empty."
+msgstr ""
+"Bu foydalanuvchi tanlangan ilovalarning birortasini ham ocha olmaydi "
+"(%(apps)s), shuning uchun uning bosh ekrani bo‘sh qoladi."
+
+#. module: user_invisible_apps
+#. odoo-python
+#: code:addons/user_invisible_apps/models/res_users.py:0
+msgid "This user cannot open these chosen apps: %(apps)s."
+msgstr ""
+"Bu foydalanuvchi tanlangan quyidagi ilovalarni ocha olmaydi: %(apps)s."
 
 #. module: user_invisible_apps
 #: model:ir.model,name:user_invisible_apps.model_res_users
