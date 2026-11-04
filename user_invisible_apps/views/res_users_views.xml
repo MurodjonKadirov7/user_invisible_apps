@@ -6,11 +6,19 @@
         <field name="inherit_id" ref="base.view_users_form"/>
         <field name="arch" type="xml">
             <page name="access_rights" position="after">
-                <page string="Invisible Apps" name="invisible_apps">
+                <page string="App Visibility" name="invisible_apps">
                     <group>
+                        <field name="app_visibility_mode" widget="radio"/>
                         <field name="invisible_app_menu_ids"
+                            string="Apps to Hide"
                             widget="many2many_tags"
-                            options="{'no_create': True}"/>
+                            options="{'no_create': True}"
+                            invisible="app_visibility_mode != 'hide'"/>
+                        <field name="visible_app_menu_ids"
+                            string="Apps to Show"
+                            widget="many2many_tags"
+                            options="{'no_create': True}"
+                            invisible="app_visibility_mode != 'show'"/>
                     </group>
                 </page>
             </page>

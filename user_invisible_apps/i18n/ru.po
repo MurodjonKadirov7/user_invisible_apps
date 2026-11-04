@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e-20260815\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-02 03:36+0000\n"
-"PO-Revision-Date: 2026-11-02 03:36+0000\n"
+"POT-Creation-Date: 2026-11-04 04:07+0000\n"
+"PO-Revision-Date: 2026-11-04 04:07+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ru\n"
@@ -38,6 +38,12 @@ msgid "Access rights stay unchanged"
 msgstr "Права доступа не изменяются"
 
 #. module: user_invisible_apps
+#: model:ir.model.fields,field_description:user_invisible_apps.field_res_users__app_visibility_mode
+#: model_terms:ir.ui.view,arch_db:user_invisible_apps.view_users_form_invisible_apps
+msgid "App Visibility"
+msgstr "Видимость приложений"
+
+#. module: user_invisible_apps
 #: model:ir.model.fields,help:user_invisible_apps.field_res_users__invisible_app_menu_ids
 msgid ""
 "Apps hidden from this user's home screen. Purely visual: access rights are "
@@ -49,10 +55,34 @@ msgstr ""
 "других приложений, продолжают работать без ошибок доступа."
 
 #. module: user_invisible_apps
+#: model_terms:ir.ui.view,arch_db:user_invisible_apps.view_users_form_invisible_apps
+msgid "Apps to Hide"
+msgstr "Скрыть приложения"
+
+#. module: user_invisible_apps
+#: model_terms:ir.ui.view,arch_db:user_invisible_apps.view_users_form_invisible_apps
+msgid "Apps to Show"
+msgstr "Показывать приложения"
+
+#. module: user_invisible_apps
 #: model:ir.model.fields,field_description:user_invisible_apps.field_ir_ui_menu__display_name
 #: model:ir.model.fields,field_description:user_invisible_apps.field_res_users__display_name
 msgid "Display Name"
 msgstr "Отображаемое имя"
+
+#. module: user_invisible_apps
+#: model:ir.model.fields.selection,name:user_invisible_apps.selection__res_users__app_visibility_mode__hide
+msgid "Hide selected apps"
+msgstr "Скрыть выбранные приложения"
+
+#. module: user_invisible_apps
+#: model:ir.model.fields,help:user_invisible_apps.field_res_users__app_visibility_mode
+msgid ""
+"Hide selected apps: the chosen apps disappear from the home screen.\n"
+"Show only selected apps: every other app disappears; with nothing chosen nothing is hidden."
+msgstr ""
+"Скрыть выбранные приложения: выбранные приложения исчезают с главного экрана.\n"
+"Показывать только выбранные приложения: исчезают все остальные; если ничего не выбрано, ничего не скрывается."
 
 #. module: user_invisible_apps
 #: model:ir.model.fields,field_description:user_invisible_apps.field_ir_ui_menu__id
@@ -62,7 +92,6 @@ msgstr "ID"
 
 #. module: user_invisible_apps
 #: model:ir.model.fields,field_description:user_invisible_apps.field_res_users__invisible_app_menu_ids
-#: model_terms:ir.ui.view,arch_db:user_invisible_apps.view_users_form_invisible_apps
 msgid "Invisible Apps"
 msgstr "Невидимые приложения"
 
@@ -72,6 +101,25 @@ msgid "Menu"
 msgstr "Меню"
 
 #. module: user_invisible_apps
+#: model:ir.model.fields.selection,name:user_invisible_apps.selection__res_users__app_visibility_mode__show
+msgid "Show only selected apps"
+msgstr "Показывать только выбранные приложения"
+
+#. module: user_invisible_apps
+#: model:ir.model.fields,help:user_invisible_apps.field_res_users__visible_app_menu_ids
+msgid ""
+"The only apps shown on this user's home screen. Purely visual: access rights"
+" are untouched."
+msgstr ""
+"Единственные приложения на главном экране этого пользователя. Чисто "
+"визуально: права доступа не затрагиваются."
+
+#. module: user_invisible_apps
 #: model:ir.model,name:user_invisible_apps.model_res_users
 msgid "User"
 msgstr "Пользователь"
+
+#. module: user_invisible_apps
+#: model:ir.model.fields,field_description:user_invisible_apps.field_res_users__visible_app_menu_ids
+msgid "Visible Apps"
+msgstr "Видимые приложения"

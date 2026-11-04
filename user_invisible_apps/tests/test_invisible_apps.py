@@ -1,4 +1,5 @@
 from odoo.exceptions import AccessError
+from odoo.exceptions import AccessError
 from odoo.tests import TransactionCase, tagged
 
 
@@ -181,3 +182,62 @@ class TestUserInvisibleApps(TransactionCase):
         other.with_user(manager).write(vals)
         self.assertEqual(other.invisible_app_menu_ids, self.app_menu)
         self.assertIn(self.app_menu.id, self.Menu.with_user(other)._load_menus_blacklist())
+
+    def test_show_only_mode(self):
+        Menu = self.Menu.with_user(self.user)
+        other = self.env['ir.ui.menu'].create({
+            'name': 'Invisible Apps Other App',
+            'action': self.app_menu.action,
+        })
+        # an app on the hide list does not matter in this mode
+        self.user.write({
+            'app_visibility_mode': 'show',
+            'invisible_app_menu_ids': [(6, 0, [self.app_menu.id])],
+        })
+        menus = Menu.load_menus(False)
+        # empty list hides nothing
+        self.assertIn(self.app_menu.id, menus)
+        self.assertIn(other.id, menus)
+        self.user.visible_app_menu_ids = self.app_menu
+        menus = Menu.load_menus(False)
+        self.assertIn(self.app_menu.id, menus)
+        self.assertIn(self.child_menu.id, menus)
+        self.assertNotIn(other.id, menus)
+        self.assertEqual(menus['root']['children'], [self.app_menu.id])
+        # back to hide mode: the hide list applies again
+        self.user.app_visibility_mode = 'hide'
+        menus = Menu.load_menus(False)
+        self.assertNotIn(self.app_menu.id, menus)
+        self.assertIn(other.id, menus)
+
+    def test_show_only_mode_covers_a_new_app_and_the_other_lists(self):
+        self.user.write({'app_visibility_mode': 'show',
+                         'visible_app_menu_ids': [(6, 0, self.app_menu.ids)]})
+        Menu = self.Menu.with_user(self.user)
+        self.assertEqual(Menu.get_user_roots(), self.app_menu)
+        # an app installed later stays hidden, without touching the user
+        later = self.env['ir.ui.menu'].create({
+            'name': 'Invisible Apps Later App', 'action': self.app_menu.action,
+        })
+        self.assertIn(later.id, Menu._load_menus_blacklist())
+        self.assertNotIn(later, Menu.get_user_roots())
+
+    def test_changing_the_mode_reaches_open_sessions(self):
+        bus = self.env['bus.bus']
+        for vals in ({'app_visibility_mode': 'show'},
+                     {'visible_app_menu_ids': [(6, 0, self.app_menu.ids)]}):
+            self.user.write(vals)
+            self.env.cr.precommit.run()
+            self.assertIn('user_invisible_apps.menus_changed',
+                          bus.search([], order='id desc', limit=1).message, vals)
+
+    def test_mode_does_not_change_access(self):
+        self.user.write({'app_visibility_mode': 'show',
+                         'visible_app_menu_ids': [(6, 0, self.app_menu.ids)]})
+        partner = self.env['res.partner'].create({'name': 'Still Readable'})
+        self.assertEqual(partner.with_user(self.user).read(['name'])[0]['name'], 'Still Readable')
+
+    def test_a_user_cannot_change_their_own_mode(self):
+        with self.assertRaises(AccessError):
+            self.user.with_user(self.user).write({'app_visibility_mode': 'show'})
+

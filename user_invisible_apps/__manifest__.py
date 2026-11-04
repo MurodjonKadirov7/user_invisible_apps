@@ -1,16 +1,16 @@
 # Copyright todoo.uz. License OPL-1 (Odoo Proprietary License v1.0).
 {
     'name': 'User Invisible Apps | Hide Apps per User from the Home Screen',
-    'version': '19.0.1.4.0',
+    'version': '19.0.1.5.0',
     'category': 'Extra Tools',
-    'summary': 'Declutter Odoo: hide chosen apps from the home screen and menu search of each '
-               'user, live, without touching access rights',
+    'summary': 'Declutter Odoo per user: hide chosen apps, or show only the chosen ones, on the '
+               'home screen and menu search, live, without touching access rights',
     'description': """
 User Invisible Apps
 ===================
-Adds an "Invisible Apps" tab to the user form where an administrator picks
-the apps to hide from that user's home screen (and menu navigation), so
-unused apps do not distract the operator.
+Adds an "App Visibility" tab to the user form with two modes: hide the chosen
+apps from that user's home screen (and menu navigation), or show only the chosen
+ones, so unused apps do not distract the operator.
 
 This is purely visual — access rights are untouched. Even with the icon
 hidden, records of the hidden app opened from another app (links, actions,

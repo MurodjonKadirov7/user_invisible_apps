@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e-20260815\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-02 03:36+0000\n"
-"PO-Revision-Date: 2026-11-02 03:36+0000\n"
+"POT-Creation-Date: 2026-11-04 04:07+0000\n"
+"PO-Revision-Date: 2026-11-04 04:07+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: uz\n"
@@ -38,6 +38,12 @@ msgid "Access rights stay unchanged"
 msgstr "Kirish huquqlari o'zgarmaydi"
 
 #. module: user_invisible_apps
+#: model:ir.model.fields,field_description:user_invisible_apps.field_res_users__app_visibility_mode
+#: model_terms:ir.ui.view,arch_db:user_invisible_apps.view_users_form_invisible_apps
+msgid "App Visibility"
+msgstr "Ilovalar ko'rinishi"
+
+#. module: user_invisible_apps
 #: model:ir.model.fields,help:user_invisible_apps.field_res_users__invisible_app_menu_ids
 msgid ""
 "Apps hidden from this user's home screen. Purely visual: access rights are "
@@ -50,10 +56,34 @@ msgstr ""
 "etadi."
 
 #. module: user_invisible_apps
+#: model_terms:ir.ui.view,arch_db:user_invisible_apps.view_users_form_invisible_apps
+msgid "Apps to Hide"
+msgstr "Yashiriladigan ilovalar"
+
+#. module: user_invisible_apps
+#: model_terms:ir.ui.view,arch_db:user_invisible_apps.view_users_form_invisible_apps
+msgid "Apps to Show"
+msgstr "Ko'rinadigan ilovalar"
+
+#. module: user_invisible_apps
 #: model:ir.model.fields,field_description:user_invisible_apps.field_ir_ui_menu__display_name
 #: model:ir.model.fields,field_description:user_invisible_apps.field_res_users__display_name
 msgid "Display Name"
 msgstr "Ko‘rsatiladigan nom"
+
+#. module: user_invisible_apps
+#: model:ir.model.fields.selection,name:user_invisible_apps.selection__res_users__app_visibility_mode__hide
+msgid "Hide selected apps"
+msgstr "Tanlanganlarni yashirish"
+
+#. module: user_invisible_apps
+#: model:ir.model.fields,help:user_invisible_apps.field_res_users__app_visibility_mode
+msgid ""
+"Hide selected apps: the chosen apps disappear from the home screen.\n"
+"Show only selected apps: every other app disappears; with nothing chosen nothing is hidden."
+msgstr ""
+"Tanlanganlarni yashirish: tanlangan ilovalar bosh ekrandan yo'qoladi.\n"
+"Faqat tanlanganlarni ko'rsatish: qolgan barcha ilovalar yo'qoladi; hech narsa tanlanmasa, hech narsa yashirilmaydi."
 
 #. module: user_invisible_apps
 #: model:ir.model.fields,field_description:user_invisible_apps.field_ir_ui_menu__id
@@ -63,7 +93,6 @@ msgstr "ID"
 
 #. module: user_invisible_apps
 #: model:ir.model.fields,field_description:user_invisible_apps.field_res_users__invisible_app_menu_ids
-#: model_terms:ir.ui.view,arch_db:user_invisible_apps.view_users_form_invisible_apps
 msgid "Invisible Apps"
 msgstr "Ko'rinmas ilovalar"
 
@@ -73,6 +102,25 @@ msgid "Menu"
 msgstr "Menyu"
 
 #. module: user_invisible_apps
+#: model:ir.model.fields.selection,name:user_invisible_apps.selection__res_users__app_visibility_mode__show
+msgid "Show only selected apps"
+msgstr "Faqat tanlanganlarni ko'rsatish"
+
+#. module: user_invisible_apps
+#: model:ir.model.fields,help:user_invisible_apps.field_res_users__visible_app_menu_ids
+msgid ""
+"The only apps shown on this user's home screen. Purely visual: access rights"
+" are untouched."
+msgstr ""
+"Shu foydalanuvchining bosh ekranida ko'rinadigan yagona ilovalar. Faqat "
+"ko'rinish: kirish huquqlari o'zgarmaydi."
+
+#. module: user_invisible_apps
 #: model:ir.model,name:user_invisible_apps.model_res_users
 msgid "User"
 msgstr "Foydalanuvchi"
+
+#. module: user_invisible_apps
+#: model:ir.model.fields,field_description:user_invisible_apps.field_res_users__visible_app_menu_ids
+msgid "Visible Apps"
+msgstr "Ko'rinadigan ilovalar"
