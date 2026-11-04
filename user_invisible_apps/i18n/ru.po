@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e-20260815\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-04 04:07+0000\n"
-"PO-Revision-Date: 2026-11-04 04:07+0000\n"
+"POT-Creation-Date: 2026-11-04 04:24+0000\n"
+"PO-Revision-Date: 2026-11-04 04:24+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ru\n"
@@ -42,6 +42,12 @@ msgstr "Права доступа не изменяются"
 #: model_terms:ir.ui.view,arch_db:user_invisible_apps.view_users_form_invisible_apps
 msgid "App Visibility"
 msgstr "Видимость приложений"
+
+#. module: user_invisible_apps
+#. odoo-python
+#: code:addons/user_invisible_apps/models/res_users.py:0
+msgid "App Visibility must be one of: %(modes)s"
+msgstr "Видимость приложений должна быть одним из значений: %(modes)s"
 
 #. module: user_invisible_apps
 #: model:ir.model.fields,help:user_invisible_apps.field_res_users__invisible_app_menu_ids
@@ -101,9 +107,21 @@ msgid "Menu"
 msgstr "Меню"
 
 #. module: user_invisible_apps
+#. odoo-python
+#: code:addons/user_invisible_apps/models/res_users.py:0
+msgid "Only whole apps can be chosen, these are sub-menus: %(menus)s"
+msgstr "Можно выбирать только приложения целиком, это подменю: %(menus)s"
+
+#. module: user_invisible_apps
 #: model:ir.model.fields.selection,name:user_invisible_apps.selection__res_users__app_visibility_mode__show
 msgid "Show only selected apps"
 msgstr "Показывать только выбранные приложения"
+
+#. module: user_invisible_apps
+#. odoo-python
+#: code:addons/user_invisible_apps/models/res_users.py:0
+msgid "The list of apps is not valid."
+msgstr "Список приложений недействителен."
 
 #. module: user_invisible_apps
 #: model:ir.model.fields,help:user_invisible_apps.field_res_users__visible_app_menu_ids
@@ -113,6 +131,12 @@ msgid ""
 msgstr ""
 "Единственные приложения на главном экране этого пользователя. Чисто "
 "визуально: права доступа не затрагиваются."
+
+#. module: user_invisible_apps
+#. odoo-python
+#: code:addons/user_invisible_apps/models/res_users.py:0
+msgid "These apps do not exist or are archived: %(ids)s"
+msgstr "Эти приложения не существуют или находятся в архиве: %(ids)s"
 
 #. module: user_invisible_apps
 #: model:ir.model,name:user_invisible_apps.model_res_users

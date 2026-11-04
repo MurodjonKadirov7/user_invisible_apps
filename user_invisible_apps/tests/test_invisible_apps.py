@@ -1,5 +1,4 @@
 from odoo.exceptions import AccessError
-from odoo.exceptions import AccessError
 from odoo.tests import TransactionCase, tagged
 
 
@@ -19,9 +18,10 @@ class TestUserInvisibleApps(TransactionCase):
             'name': 'Invisible Apps Test Partners',
             'res_model': 'res.partner',
         })
+        cls.action_ref = 'ir.actions.act_window,%d' % action.id
         cls.app_menu = cls.env['ir.ui.menu'].create({
             'name': 'Invisible Apps Test App',
-            'action': 'ir.actions.act_window,%d' % action.id,
+            'action': cls.action_ref,
         })
         cls.child_menu = cls.env['ir.ui.menu'].create({
             'name': 'Invisible Apps Test Child',
@@ -159,14 +159,22 @@ class TestUserInvisibleApps(TransactionCase):
         self.assertEqual(menus['root']['children'], [])
         self.assertFalse(Menu.get_user_roots())
 
-    def test_a_sub_menu_id_hides_its_branch_only(self):
-        # Not offered by the form (domain on the field), reachable through RPC
-        sibling = self.child_menu.copy({'name': 'Invisible Apps Test Sibling'})
+    def test_a_sub_menu_id_is_ignored(self):
+        # Not offered by the form, reachable through RPC. Many2many.read applies
+        # the field domain, so once read back from the database the id is dropped.
         self.user.invisible_app_menu_ids = self.child_menu
-        menus = self.Menu.with_user(self.user).load_menus(False)
-        self.assertIn(self.app_menu.id, menus)
-        self.assertIn(sibling.id, menus)
-        self.assertNotIn(self.child_menu.id, menus)
+        self.env.invalidate_all()
+        self.assertFalse(self.user.invisible_app_menu_ids)
+        self.assertIn(self.child_menu.id, self.Menu.with_user(self.user).load_menus(False))
+
+    def test_a_chosen_app_turned_into_a_sub_menu_does_not_empty_the_home_screen(self):
+        moved = self._other_app()
+        self.user.write({'app_visibility_mode': 'show',
+                         'visible_app_menu_ids': [(6, 0, moved.ids)]})
+        moved.parent_id = self.app_menu
+        self.env.invalidate_all()
+        self.assertFalse(self.user.visible_app_menu_ids)
+        self.assertIn(self.app_menu.id, self.Menu.with_user(self.user).load_menus(False))
 
     def test_only_access_rights_managers_write_the_list(self):
         other = self.user.copy({'login': 'invisible_apps_operator_other'})
@@ -187,7 +195,7 @@ class TestUserInvisibleApps(TransactionCase):
         Menu = self.Menu.with_user(self.user)
         other = self.env['ir.ui.menu'].create({
             'name': 'Invisible Apps Other App',
-            'action': self.app_menu.action,
+            'action': self.action_ref,
         })
         # an app on the hide list does not matter in this mode
         self.user.write({
@@ -217,7 +225,7 @@ class TestUserInvisibleApps(TransactionCase):
         self.assertEqual(Menu.get_user_roots(), self.app_menu)
         # an app installed later stays hidden, without touching the user
         later = self.env['ir.ui.menu'].create({
-            'name': 'Invisible Apps Later App', 'action': self.app_menu.action,
+            'name': 'Invisible Apps Later App', 'action': self.action_ref,
         })
         self.assertIn(later.id, Menu._load_menus_blacklist())
         self.assertNotIn(later, Menu.get_user_roots())
@@ -240,4 +248,99 @@ class TestUserInvisibleApps(TransactionCase):
     def test_a_user_cannot_change_their_own_mode(self):
         with self.assertRaises(AccessError):
             self.user.with_user(self.user).write({'app_visibility_mode': 'show'})
+
+    def _other_app(self, name='Invisible Apps Other App'):
+        return self.Menu.create({'name': name, 'action': self.action_ref})
+
+    def test_switching_mode_keeps_each_list(self):
+        other = self._other_app()
+        Menu = self.Menu.with_user(self.user)
+        self.user.write({'invisible_app_menu_ids': [(6, 0, self.app_menu.ids)],
+                         'visible_app_menu_ids': [(6, 0, self.app_menu.ids)]})
+        self.assertNotIn(self.app_menu.id, Menu.load_menus(False))
+        self.user.app_visibility_mode = 'show'
+        self.assertEqual(Menu.load_menus(False)['root']['children'], self.app_menu.ids)
+        self.assertNotIn(other.id, Menu.load_menus(False))
+        self.user.app_visibility_mode = 'hide'
+        self.assertNotIn(self.app_menu.id, Menu.load_menus(False))
+        self.assertIn(other.id, Menu.load_menus(False))
+        self.assertEqual(self.user.visible_app_menu_ids, self.app_menu)
+
+    def test_show_only_mode_with_archived_choices(self):
+        other = self._other_app()
+        third = self._other_app('Invisible Apps Third App')
+        Menu = self.Menu.with_user(self.user)
+        self.user.write({'app_visibility_mode': 'show',
+                         'visible_app_menu_ids': [(6, 0, (self.app_menu + other).ids)]})
+        self.assertNotIn(third.id, Menu.load_menus(False))
+        # one chosen app archived: the other one still rules
+        other.active = False
+        self.env.invalidate_all()
+        self.assertEqual(Menu.load_menus(False)['root']['children'], self.app_menu.ids)
+        # every chosen app archived: the form shows an empty list, so nothing is hidden
+        self.app_menu.active = False
+        self.env.invalidate_all()
+        self.assertFalse(self.user.visible_app_menu_ids)
+        self.assertIn(third.id, Menu.load_menus(False))
+        # unarchiving brings the choice back
+        (self.app_menu + other).active = True
+        self.env.invalidate_all()
+        self.assertEqual(self.user.visible_app_menu_ids, self.app_menu + other)
+        self.assertNotIn(third.id, Menu.load_menus(False))
+
+    def test_show_only_mode_with_chosen_app_out_of_reach(self):
+        locked = self.Menu.create({
+            'name': 'Invisible Apps Locked App',
+            'action': self.action_ref,
+            'group_ids': [(6, 0, self.env.ref('base.group_system').ids)],
+        })
+        self.user.write({'app_visibility_mode': 'show',
+                         'visible_app_menu_ids': [(6, 0, locked.ids)]})
+        Menu = self.Menu.with_user(self.user)
+        self.assertEqual(Menu.load_menus(False)['root']['children'], [])
+        self.assertEqual(Menu.load_web_menus(False)['root']['children'], [])
+        self.assertFalse(Menu.get_user_roots())
+        self.assertEqual(Menu.load_menus_root()['children'], [])
+
+    def test_show_only_mode_write_on_a_batch(self):
+        other_app = self._other_app()
+        other = self.user.copy({'login': 'invisible_apps_operator_batch'})
+        users = self.user | other
+        # a cached tree for both users, to be dropped by the batch write
+        for user in users:
+            self.assertIn(other_app.id, self.Menu.with_user(user).load_menus(False))
+        users.write({'app_visibility_mode': 'show',
+                     'visible_app_menu_ids': [(6, 0, self.app_menu.ids)]})
+        for user in users:
+            menus = self.Menu.with_user(user).load_menus(False)
+            self.assertEqual(menus['root']['children'], self.app_menu.ids)
+            self.assertEqual(self.Menu.with_user(user).load_menus_root()['all_menu_ids'],
+                             self.app_menu.ids)
+
+    def test_copying_a_user_keeps_the_mode_and_the_lists(self):
+        self.user.write({'app_visibility_mode': 'show',
+                         'invisible_app_menu_ids': [(6, 0, self.app_menu.ids)],
+                         'visible_app_menu_ids': [(6, 0, self.app_menu.ids)]})
+        copy = self.user.copy({'login': 'invisible_apps_operator_template'})
+        self.assertEqual(copy.app_visibility_mode, 'show')
+        self.assertEqual(copy.invisible_app_menu_ids, self.app_menu)
+        self.assertEqual(copy.visible_app_menu_ids, self.app_menu)
+
+    def test_portal_and_public_users_keep_the_core_refusal(self):
+        # They have no read access on ir.ui.menu: the module must not open it up
+        portal = self.env['res.users'].create({
+            'name': 'Invisible Apps Portal',
+            'login': 'invisible_apps_portal',
+            'group_ids': [(6, 0, self.env.ref('base.group_portal').ids)],
+        })
+        portal.write({'app_visibility_mode': 'show',
+                      'visible_app_menu_ids': [(6, 0, self.app_menu.ids)]})
+        for user in (self.env.ref('base.public_user'), portal):
+            Menu = self.Menu.with_user(user)
+            # the sudo inside the override does not fail on these users
+            Menu._load_menus_blacklist()
+            with self.assertRaises(AccessError):
+                Menu.load_menus(False)
+            with self.assertRaises(AccessError):
+                Menu.get_user_roots()
 

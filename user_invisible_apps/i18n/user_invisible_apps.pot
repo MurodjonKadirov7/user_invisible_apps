@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e-20260815\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-04 04:07+0000\n"
-"PO-Revision-Date: 2026-11-04 04:07+0000\n"
+"POT-Creation-Date: 2026-11-04 04:24+0000\n"
+"PO-Revision-Date: 2026-11-04 04:24+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -40,6 +40,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:user_invisible_apps.field_res_users__app_visibility_mode
 #: model_terms:ir.ui.view,arch_db:user_invisible_apps.view_users_form_invisible_apps
 msgid "App Visibility"
+msgstr ""
+
+#. module: user_invisible_apps
+#. odoo-python
+#: code:addons/user_invisible_apps/models/res_users.py:0
+msgid "App Visibility must be one of: %(modes)s"
 msgstr ""
 
 #. module: user_invisible_apps
@@ -95,8 +101,20 @@ msgid "Menu"
 msgstr ""
 
 #. module: user_invisible_apps
+#. odoo-python
+#: code:addons/user_invisible_apps/models/res_users.py:0
+msgid "Only whole apps can be chosen, these are sub-menus: %(menus)s"
+msgstr ""
+
+#. module: user_invisible_apps
 #: model:ir.model.fields.selection,name:user_invisible_apps.selection__res_users__app_visibility_mode__show
 msgid "Show only selected apps"
+msgstr ""
+
+#. module: user_invisible_apps
+#. odoo-python
+#: code:addons/user_invisible_apps/models/res_users.py:0
+msgid "The list of apps is not valid."
 msgstr ""
 
 #. module: user_invisible_apps
@@ -104,6 +122,12 @@ msgstr ""
 msgid ""
 "The only apps shown on this user's home screen. Purely visual: access rights"
 " are untouched."
+msgstr ""
+
+#. module: user_invisible_apps
+#. odoo-python
+#: code:addons/user_invisible_apps/models/res_users.py:0
+msgid "These apps do not exist or are archived: %(ids)s"
 msgstr ""
 
 #. module: user_invisible_apps
