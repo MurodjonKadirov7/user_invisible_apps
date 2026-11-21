@@ -178,8 +178,11 @@ class ResUsers(models.Model):
         res = super().write(vals)
         if vals.keys() & {'app_visibility_mode', 'invisible_app_menu_ids',
                           'visible_app_menu_ids'}:
-            # load_menus is ormcached per user; drop the stale menu tree
-            self.env.registry.clear_cache()
+            # load_menus is ormcached per user; drop the stale menu tree.
+            # 20.0: Registry.clear_cache() is gone, core uses
+            # Transaction.invalidate_ormcache() (base/models/res_users.py:724,
+            # orm/environments.py:833)
+            self.env.transaction.invalidate_ormcache()
             self._uia_notify_menus_changed()
         return res
 
