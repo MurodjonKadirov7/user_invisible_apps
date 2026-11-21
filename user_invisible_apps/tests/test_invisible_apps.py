@@ -12,7 +12,7 @@ class TestUserInvisibleApps(TransactionCase):
         cls.user = cls.env['res.users'].create({
             'name': 'Invisible Apps Operator',
             'login': 'invisible_apps_operator',
-            'group_ids': [(6, 0, [cls.group_user.id])],
+            'groups_id': [(6, 0, [cls.group_user.id])],
         })
         action = cls.env['ir.actions.act_window'].create({
             'name': 'Invisible Apps Test Partners',
@@ -59,7 +59,7 @@ class TestUserInvisibleApps(TransactionCase):
         user = self.env['res.users'].create({
             'name': 'Invisible Apps Operator 2',
             'login': 'invisible_apps_operator2',
-            'group_ids': [(6, 0, [self.group_user.id])],
+            'groups_id': [(6, 0, [self.group_user.id])],
             'invisible_app_menu_ids': [(6, 0, [self.app_menu.id])],
         })
         menus = self.Menu.with_user(user).load_menus(False)
@@ -78,11 +78,11 @@ class TestUserInvisibleApps(TransactionCase):
             {'name': 'Invisible Apps Locked Group'})
         menu_common = self.env['ir.ui.menu'].create({
             'name': 'Invisible Apps Common App',
-            'group_ids': [(6, 0, [self.group_user.id])],
+            'groups_id': [(6, 0, [self.group_user.id])],
         })
         menu_locked = self.env['ir.ui.menu'].create({
             'name': 'Invisible Apps Locked App',
-            'group_ids': [(6, 0, [locked_group.id])],
+            'groups_id': [(6, 0, [locked_group.id])],
         })
         res = self._onchange_result(
             self.app_menu + menu_common + menu_locked)
@@ -98,7 +98,7 @@ class TestUserInvisibleApps(TransactionCase):
     def test_onchange_warns_only_about_new_apps(self):
         menu_common = self.env['ir.ui.menu'].create({
             'name': 'Invisible Apps Common App 2',
-            'group_ids': [(6, 0, [self.group_user.id])],
+            'groups_id': [(6, 0, [self.group_user.id])],
         })
         self.user.invisible_app_menu_ids = self.app_menu
         res = self._onchange_result(self.app_menu + menu_common)
@@ -184,7 +184,7 @@ class TestUserInvisibleApps(TransactionCase):
         self.assertFalse(self.user.invisible_app_menu_ids)
         manager = self.user.copy({
             'login': 'invisible_apps_manager',
-            'group_ids': [(6, 0, (self.group_user + self.env.ref('base.group_erp_manager')).ids)],
+            'groups_id': [(6, 0, (self.group_user + self.env.ref('base.group_erp_manager')).ids)],
         })
         other.with_user(manager).write(vals)
         self.assertEqual(other.invisible_app_menu_ids, self.app_menu)
@@ -291,7 +291,7 @@ class TestUserInvisibleApps(TransactionCase):
         locked = self.Menu.create({
             'name': 'Invisible Apps Locked App',
             'action': self.action_ref,
-            'group_ids': [(6, 0, self.env.ref('base.group_system').ids)],
+            'groups_id': [(6, 0, self.env.ref('base.group_system').ids)],
         })
         self.user.write({'app_visibility_mode': 'show',
                          'visible_app_menu_ids': [(6, 0, locked.ids)]})
@@ -330,7 +330,7 @@ class TestUserInvisibleApps(TransactionCase):
         portal = self.env['res.users'].create({
             'name': 'Invisible Apps Portal',
             'login': 'invisible_apps_portal',
-            'group_ids': [(6, 0, self.env.ref('base.group_portal').ids)],
+            'groups_id': [(6, 0, self.env.ref('base.group_portal').ids)],
         })
         portal.write({'app_visibility_mode': 'show',
                       'visible_app_menu_ids': [(6, 0, self.app_menu.ids)]})
@@ -359,7 +359,7 @@ class TestUserInvisibleApps(TransactionCase):
         group = self.env['res.groups'].create({'name': 'Invisible Apps Locked Group'})
         return self.env['ir.ui.menu'].create({
             'name': 'Invisible Apps Locked App', 'action': self.action_ref,
-            'group_ids': [(6, 0, group.ids)],
+            'groups_id': [(6, 0, group.ids)],
         })
 
     def test_entering_show_mode_reminds_that_access_stays(self):

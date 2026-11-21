@@ -49,11 +49,13 @@ class ResUsers(models.Model):
                  - self._origin.invisible_app_menu_ids)
         lines = []
         for menu in added:
-            if not menu.group_ids:
+            if not menu.groups_id:
                 lines.append(_(
                     "%(app)s: available to every user", app=menu.name))
                 continue
-            common = menu.group_ids & self.all_group_ids._origin
+            # 18.0: groups_id already holds the implied groups
+            # (base/models/res_users.py:1601 UsersImplied); all_group_ids is 19.0+
+            common = menu.groups_id & self.groups_id._origin
             if common:
                 lines.append("%s: %s" % (
                     menu.name, ", ".join(common.mapped('full_name'))))
@@ -84,9 +86,9 @@ class ResUsers(models.Model):
         # One short message: this mode can hide dozens of apps, listing them
         # with their access like the hide mode does would be unreadable.
         chosen = self.visible_app_menu_ids._origin
-        groups = self.all_group_ids._origin
+        groups = self.groups_id._origin  # 18.0: implied groups included
         out_of_reach = chosen.filtered(
-            lambda menu: menu.group_ids and not menu.group_ids & groups)
+            lambda menu: menu.groups_id and not menu.groups_id & groups)
         if chosen and out_of_reach == chosen:
             return {'warning': {
                 'title': _("Empty home screen"),

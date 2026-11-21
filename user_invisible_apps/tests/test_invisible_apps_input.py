@@ -13,12 +13,12 @@ class TestInvisibleAppsInput(TransactionCase):
         cls.user = cls.env['res.users'].create({
             'name': 'Input Guard Operator',
             'login': 'input_guard_operator',
-            'group_ids': [(6, 0, cls.env.ref('base.group_user').ids)],
+            'groups_id': [(6, 0, cls.env.ref('base.group_user').ids)],
         })
         cls.manager = cls.env['res.users'].create({
             'name': 'Input Guard Manager',
             'login': 'input_guard_manager',
-            'group_ids': [(6, 0, cls.env.ref('base.group_erp_manager').ids)],
+            'groups_id': [(6, 0, cls.env.ref('base.group_erp_manager').ids)],
         })
         action = cls.env['ir.actions.act_window'].create({
             'name': 'Input Guard Partners',
@@ -148,7 +148,7 @@ class TestInvisibleAppsInput(TransactionCase):
                 self.user.with_user(self.user).write(values)
         portal = self.env['res.users'].create({
             'name': 'Input Guard Portal', 'login': 'input_guard_portal',
-            'group_ids': [(6, 0, self.env.ref('base.group_portal').ids)],
+            'groups_id': [(6, 0, self.env.ref('base.group_portal').ids)],
         })
         # a portal user learns nothing about the menus from the error
         with self.assertRaises(AccessError), self.env.cr.savepoint():

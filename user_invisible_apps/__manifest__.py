@@ -1,7 +1,7 @@
 # Copyright todoo.uz. License OPL-1 (Odoo Proprietary License v1.0).
 {
     'name': 'User Invisible Apps | Hide Apps per User from the Home Screen',
-    'version': '19.0.1.5.1',
+    'version': '18.0.1.5.1',
     'category': 'Extra Tools',
     'summary': 'Declutter Odoo per user: hide chosen apps, or show only the chosen ones, on the '
                'home screen and menu search, live, without touching access rights',
